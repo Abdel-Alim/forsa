@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdel-alim.github.io/forsa/sitemap.xml
