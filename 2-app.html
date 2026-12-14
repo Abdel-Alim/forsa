@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فُرصة — أداة التقديم على الوظايف</title>
+<meta name="description" content="فُرصة: تدخل سيرتك الذاتية ومعاييرك مرة واحدة، وتلزق أي وظيفة، فتطلعلك خطاب تقديم مخصّص ورسالة تقديم، مع متابعة لكل تقديم وتنبيه للمتابعة.">
+<meta name="theme-color" content="#0b1524">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1524'/%3E%3Cpath d='M9 23V9h5.6c3.6 0 5.6 1.7 5.6 4.4 0 1.9-1 3.2-2.5 3.8 1.9.5 3.1 1.9 3.1 3.9 0 2.7-2.1 4.5-5.8 4.5H9zm3.2-8.4h2.1c1.6 0 2.5-.7 2.5-1.9s-.9-1.9-2.5-1.9h-2.1v3.8zm0 6h2.4c1.7 0 2.7-.8 2.7-2.1s-1-2-2.7-2h-2.4v4.1z' fill='%2314a89a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html">
+      <span class="logo">ف</span>
+      <span>فُرصة<small>أداة التقديم على الوظايف</small></span>
+    </a>
+
+    <div class="tabs" role="tablist" aria-label="أقسام الأداة">
+      <button role="tab" data-go="profile" aria-selected="true">ملفي</button>
+      <button role="tab" data-go="job" aria-selected="false">وظيفة جديدة</button>
+      <button role="tab" data-go="tracker" aria-selected="false">التقديمات <span class="pill hide" id="tabDue">0</span></button>
+    </div>
+
+    <button class="btn btn-ghost btn-sm btn-icon" id="btnHelp" title="مساعدة" aria-label="مساعدة">؟</button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- ==================== ملفي ==================== -->
+    <section class="screen" id="screen-profile" role="tabpanel">
+      <div class="pagehead">
+        <span class="eyebrow">الخطوة ١</span>
+        <h1>ملفك — مرة واحدة بس</h1>
+        <p>كل اللي هنا بيتحفظ على جهازك انت. الأداة بتستخدمه في كل خطاب، فكل ما كان أدق كل ما الخطاب طلع أقوى.</p>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr;gap:16px">
+        <div class="card">
+          <div class="card-h"><h2>بياناتك الأساسية</h2><span class="spacer"></span><span class="tag" id="profileState">لسه فاضي</span></div>
+          <div class="row two">
+            <div class="field">
+              <label for="pNameAr">الاسم بالعربي</label>
+              <input type="text" id="pNameAr" placeholder="مثال: عبد العليم وجيه">
+            </div>
+            <div class="field">
+              <label for="pNameEn">الاسم بالإنجليزي (زي ما هو في السيرة)</label>
+              <input type="text" id="pNameEn" dir="ltr" placeholder="Abdel-Alim Wagih">
+            </div>
+          </div>
+          <div class="row two">
+            <div class="field">
+              <label for="pEmail">الإيميل</label>
+              <input type="email" id="pEmail" dir="ltr" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="pPhone">الموبايل <span class="hint" style="display:inline">(اختياري)</span></label>
+              <input type="tel" id="pPhone" dir="ltr" placeholder="01xxxxxxxxx">
+            </div>
+          </div>
+          <div class="row two">
+            <div class="field">
+              <label for="pCity">المدينة</label>
+              <input type="text" id="pCity" placeholder="القاهرة">
+            </div>
+            <div class="field">
+              <label for="pCountry">الدولة</label>
+              <input type="text" id="pCountry" placeholder="مصر">
+            </div>
+          </div>
+          <div class="row three">
+            <div class="field">
+              <label for="pTitle">مسمى وظيفتك / تخصصك</label>
+              <input type="text" id="pTitle" placeholder="Data Analyst">
+            </div>
+            <div class="field">
+              <label for="pYears">سنين الخبرة</label>
+              <input type="text" id="pYears" placeholder="سنتين">
+            </div>
+            <div class="field">
+              <label for="pSalary">توقعاتك المالية <span class="hint" style="display:inline">(تظهر في إجابات التقديم)</span></label>
+              <input type="text" id="pSalary" placeholder="مثال: ١٥٠٠٠ جنيه / ٩٠٠٠ ريال">
+            </div>
+          </div>
+          <div class="row three">
+            <div class="field">
+              <label for="pLinkedin">لينك LinkedIn</label>
+              <input type="url" id="pLinkedin" dir="ltr" placeholder="linkedin.com/in/...">
+            </div>
+            <div class="field">
+              <label for="pGithub">لينك GitHub</label>
+              <input type="url" id="pGithub" dir="ltr" placeholder="github.com/...">
+            </div>
+            <div class="field">
+              <label for="pPortfolio">لينك أعمالك</label>
+              <input type="url" id="pPortfolio" dir="ltr" placeholder="portfolio...">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2>سيرتك الذاتية</h2><span class="spacer"></span>
+            <label class="btn btn-ghost btn-sm" for="cvFile" style="cursor:pointer">ارفع ملف .txt</label>
+            <input type="file" id="cvFile" accept=".txt,.md,text/plain" class="hide">
+          </div>
+          <p class="card-sub">الصق نص سيرتك زي ما هو (إنجليزي أو عربي). الأداة بتستخرج منه مهاراتك وأقوى سطرين مرتبطين بكل وظيفة — من غير ما تخترع حاجة مش موجودة.</p>
+          <div class="field">
+            <textarea id="pCv" rows="10" placeholder="الصق نص السيرة الذاتية هنا…"></textarea>
+            <div class="hint" id="cvHint">لسه مفيش نص. سطر واحد لكل نقطة في السيرة بيسهّل الاستخراج.</div>
+          </div>
+          <div class="field">
+            <label>مهاراتك <span class="hint" style="display:inline">(تتضاف تلقائي من السيرة، وتقدر تزود بنفسك)</span></label>
+            <div class="row" style="grid-template-columns:1fr auto;gap:8px">
+              <input type="text" id="skillInput" placeholder="اكتب مهارة واضغط Enter — مثال: SQL">
+              <button class="btn btn-ghost" id="btnAddSkill" type="button">إضافة</button>
+            </div>
+            <div class="chips" id="skillChips"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2>أسلوب الخطاب</h2></div>
+          <div class="row two">
+            <div class="field">
+              <label>النبرة</label>
+              <div class="seg" id="toneSeg">
+                <button type="button" data-tone="formal" aria-pressed="true">رسمي</button>
+                <button type="button" data-tone="confident" aria-pressed="false">واثق</button>
+                <button type="button" data-tone="warm" aria-pressed="false">ودّي</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pAvailability">متى تقدر تبدأ؟</label>
+              <input type="text" id="pAvailability" placeholder="فورًا / بعد شهر" value="فورًا">
+            </div>
+          </div>
+          <div class="field">
+            <label for="pStrengths">جملة عن نفسك <span class="hint" style="display:inline">(اختياري — بتتفتح بيها الخطاب)</span></label>
+            <textarea id="pStrengths" rows="2" placeholder="مثال: بحوّل بيانات فوضوية لتقارير الناس بتاخد بيها قرارات فعلًا."></textarea>
+            <div class="hint">لو هتستخدم الخطاب الإنجليزي، اكتبها بالإنجليزي — العربي بيتحط في النسخة العربية بس.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button class="btn btn-primary" id="btnSaveProfile" type="button">احفظ الملف</button>
+            <button class="btn btn-ghost" id="btnDemo" type="button">جرّب بمثال جاهز</button>
+            <span class="spacer" style="margin-inline-start:auto"></span>
+            <button class="btn btn-ghost btn-sm" id="btnGoJob" type="button">التالي: وظيفة جديدة ←</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== وظيفة جديدة ==================== -->
+    <section class="screen hide" id="screen-job" role="tabpanel">
+      <div class="pagehead">
+        <span class="eyebrow">الخطوة ٢</span>
+        <h1>وظيفة جديدة</h1>
+        <p>الصق إعلان الوظيفة زي ما هو. الأداة تقارنه بسيرتك، تقولك نسبة التطابق والكلمات اللي ناقصة، وتكتب لك الخطاب والرسالة.</p>
+      </div>
+
+      <div class="card" id="jobForm">
+        <div class="row two">
+          <div class="field">
+            <label for="jRole">المسمى الوظيفي</label>
+            <input type="text" id="jRole" placeholder="Data Analyst">
+          </div>
+          <div class="field">
+            <label for="jCompany">الشركة</label>
+            <input type="text" id="jCompany" placeholder="اسم الشركة">
+          </div>
+        </div>
+        <div class="row two">
+          <div class="field">
+            <label for="jSource">جبت الوظيفة منين؟</label>
+            <select id="jSource">
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Wuzzuf">Wuzzuf</option>
+              <option value="Bayt">Bayt</option>
+              <option value="Indeed">Indeed</option>
+              <option value="Mostaql">مستقل / خمسات</option>
+              <option value="موقع الشركة">موقع الشركة</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="jUrl">لينك الإعلان <span class="hint" style="display:inline">(اختياري)</span></label>
+            <input type="url" id="jUrl" dir="ltr" placeholder="https://...">
+          </div>
+        </div>
+        <div class="field">
+          <label for="jJd">نص إعلان الوظيفة</label>
+          <textarea id="jJd" rows="9" placeholder="الصق وصف الوظيفة هنا — المهام، المطلوب، المؤهلات…"></textarea>
+          <div class="hint" id="jdHint">أقصر إعلان بيدي نتيجة أفضل من إعلان ناقص.</div>
+        </div>
+        <div class="field">
+          <label for="jWhy">ليه الشركة دي؟ <span class="hint" style="display:inline">(سطر واحد — اختياري بس بيفرق)</span></label>
+          <input type="text" id="jWhy" placeholder="مثال: منتجهم بيوصل لملايين المستخدمين وأنا عايز أشتغل على بيانات بالحجم ده.">
+          <div class="hint">بالإنجليزي لو هتستخدم الخطاب الإنجليزي.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-lg" id="btnGenerate" type="button">حلّل واكتب الخطاب</button>
+          <button class="btn btn-ghost" id="btnClearJob" type="button">نضّف الحقول</button>
+        </div>
+      </div>
+
+      <div id="jobOut" class="hide">
+        <div class="card" style="margin-top:16px">
+          <div class="card-h"><h2>نسبة التطابق</h2><span class="spacer"></span><span class="tag" id="verdictTag">—</span></div>
+          <div class="score">
+            <div class="ring" id="ring" style="--p:0"><b id="ringNum">0<small>%</small></b></div>
+            <div class="score-txt">
+              <strong id="verdict">—</strong>
+              <span id="verdictNote">—</span>
+            </div>
+          </div>
+          <div style="margin-top:16px" class="row two">
+            <div>
+              <label class="hint" style="font-weight:700;color:var(--ok)">موجود في سيرتك</label>
+              <div class="chips" id="matchedChips"></div>
+            </div>
+            <div>
+              <label class="hint" style="font-weight:700;color:var(--warn)">في الإعلان ومش في سيرتك</label>
+              <div class="chips" id="missingChips"></div>
+            </div>
+          </div>
+          <p class="small-note">الكلمات الناقصة دي مجرد إشارة: لو عندك خبرة حقيقية فيها ضيفها لسيرتك، ولو مفيش سيبها — الأداة مبتخترعش خبرة عنك.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-h">
+            <h2>خطاب التقديم</h2>
+            <span class="spacer"></span>
+            <div class="seg" id="langSeg">
+              <button type="button" data-lang="en" aria-pressed="true">English</button>
+              <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+            </div>
+          </div>
+          <div class="out-toolbar">
+            <button class="btn btn-ghost btn-sm" data-copy="letter" type="button">نسخ الخطاب</button>
+            <button class="btn btn-ghost btn-sm" data-dl="letter" type="button">تحميل .txt</button>
+            <button class="btn btn-ghost btn-sm" data-print type="button">طباعة / PDF</button>
+            <span class="spacer"></span>
+            <button class="btn btn-soft btn-sm" id="btnRegen" type="button">صياغة تانية</button>
+          </div>
+          <div class="letter" id="letterOut" dir="ltr"></div>
+          <p class="small-note" id="letterWarn" style="display:none;color:var(--amber)"></p>
+          <p class="small-note">راجع السطرين المقتبسين من سيرتك، وبدّل اسم الشركة أو أي تفصيل لو محتاج. الخطاب بيتبني من سيرتك انت — مفيش حاجة فيه مش موجودة عندك.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-h"><h2>رسالة تقديم قصيرة</h2><span class="spacer"></span>
+            <button class="btn btn-ghost btn-sm" data-copy="msg" type="button">نسخ</button>
+          </div>
+          <p class="card-sub">لإرسالها مع الـCV على LinkedIn أو الإيميل.</p>
+          <div class="letter" id="msgOut" dir="ltr" style="font-family:var(--font);font-size:14.5px;line-height:1.8"></div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-h"><h2>إجابات التقديم الجاهزة</h2><span class="spacer"></span>
+            <button class="btn btn-ghost btn-sm" data-copy="answers" type="button">نسخ الكل</button>
+          </div>
+          <p class="card-sub">أسئلة بتتكرر في فورمات التقديم — عدّلها لو محتاج.</p>
+          <div id="answersOut" class="grid" style="gap:10px"></div>
+        </div>
+
+        <div class="card" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <div>
+            <h2 style="font-size:16.5px">خلّصت التقديم؟</h2>
+            <p class="small-note" style="margin:2px 0 0">ضيفه للمتابعة، والأداة هتفكرك تكلمهم لو مردوش.</p>
+          </div>
+          <span style="margin-inline-start:auto"></span>
+          <button class="btn btn-primary" id="btnAddApp" type="button">ضيفه للتقديمات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== التقديمات ==================== -->
+    <section class="screen hide" id="screen-tracker" role="tabpanel">
+      <div class="pagehead">
+        <span class="eyebrow">الخطوة ٣</span>
+        <h1>التقديمات والمتابعة</h1>
+        <p>كل تقديم واخد حالة وتاريخ متابعة. اللي عدّى عليه ٧ أيام من غير رد بيظهر فوق — لأن المتابعة هي اللي بتفرق.</p>
+      </div>
+
+      <div class="stats" id="stats"></div>
+      <div id="dueBanner"></div>
+
+      <div class="card" id="trackerCard">
+        <div class="card-h">
+          <h2>كل التقديمات</h2>
+          <span class="spacer"></span>
+          <select id="filterStatus" class="status-select">
+            <option value="all">كل الحالات</option>
+            <option value="sent">مُقدَّم</option>
+            <option value="due">محتاج متابعة</option>
+            <option value="reply">فيه رد</option>
+            <option value="interview">مقابلة</option>
+            <option value="offer">عرض</option>
+            <option value="reject">مرفوض</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" id="btnExport" type="button">تصدير CSV</button>
+        </div>
+        <div class="applist" id="appList"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-h"><h2>نسخة احتياطية</h2></div>
+        <p class="card-sub">بياناتك محفوظة في المتصفح على جهازك. خد نسخة قبل ما تنضّف المتصفح أو تغيّر الجهاز.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" id="btnBackup" type="button">تنزيل نسخة (JSON)</button>
+          <label class="btn btn-ghost btn-sm" for="importFile" style="cursor:pointer">استرجاع نسخة</label>
+          <input type="file" id="importFile" accept=".json,application/json" class="hide">
+          <span style="margin-inline-start:auto"></span>
+          <button class="btn btn-ghost btn-sm" id="btnReset" type="button" style="color:var(--bad)">مسح كل البيانات</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<nav class="bottomnav" role="tablist" aria-label="أقسام الأداة">
+  <button role="tab" data-go="profile" aria-selected="true">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4S18.1 16.4 19.5 20"/></svg>
+    ملفي
+  </button>
+  <button role="tab" data-go="job" aria-selected="false">
+    <svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3.5 12.5h17"/></svg>
+    وظيفة
+  </button>
+  <button role="tab" data-go="tracker" aria-selected="false">
+    <svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5z"/><path d="M8.5 9.5h7M8.5 13h7M8.5 16.5h4"/></svg>
+    التقديمات
+    <span class="dot hide" id="dotDue"></span>
+  </button>
+</nav>
+
+<!-- modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">—</h2>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" id="modalClose" type="button">إغلاق</button>
+      <button class="btn btn-primary btn-sm hide" id="modalOk" type="button">تمام</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span></span></div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
